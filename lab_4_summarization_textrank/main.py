@@ -67,6 +67,9 @@ class Sentence:
             bool: True if both are Sentence instances with the same text and position,
               otherwise False.
         """
+        if not isinstance (other, Sentence):
+            raise IncorrectArgumentError("Incorrect input value")
+        return self._text == other._text and self._position == other._position
 
     def __hash__(self) -> int:
         """
@@ -75,6 +78,7 @@ class Sentence:
         Returns:
             int: Hash value based on the text and position.
         """
+        return hash((self._text, self._position))
 
     def __str__(self) -> str:
         """
@@ -83,6 +87,7 @@ class Sentence:
         Returns:
             str: String representation of the sentence.
         """
+        return f"Sentence(text='{self._text}', position={self._position})"
 
     def get_encoded(self) -> EncodedSentence:
         """
@@ -91,6 +96,7 @@ class Sentence:
         Returns:
             EncodedSentence: Encoded sequence of integers.
         """
+        return self._encoded
 
     def get_position(self) -> int:
         """
@@ -99,6 +105,7 @@ class Sentence:
         Returns:
             int: Position of the sentence.
         """
+        return self._position
 
     def get_preprocessed(self) -> PreprocessedSentence:
         """
@@ -107,6 +114,7 @@ class Sentence:
         Returns:
             PreprocessedSentence: Preprocessed sequence of tokens.
         """
+        return self._preprocessed
 
     def get_text(self) -> str:
         """
@@ -115,6 +123,7 @@ class Sentence:
         Returns:
             str: Text of the sentence.
         """
+        return self._text
 
     def set_encoded(self, encoded_sentence: EncodedSentence) -> None:
         """
@@ -123,6 +132,12 @@ class Sentence:
         Args:
             encoded_sentence (EncodedSentence): Encoded sequence of integers.
         """
+        if isinstance(encoded_sentence, str) or not isinstance(encoded_sentence, (tuple, list)):
+            raise IncorrectArgumentError("Incorrect input value")
+        for item in encoded_sentence:
+            if not isinstance(item, int) or isinstance(item, bool):
+                raise IncorrectArgumentError("Incorrect input value")
+        self._encoded = tuple(encoded_sentence)
 
     def set_preprocessed(self, preprocessed_sentence: PreprocessedSentence) -> None:
         """
@@ -131,6 +146,12 @@ class Sentence:
         Args:
             preprocessed_sentence (PreprocessedSentence): Preprocessed sequence of tokens.
         """
+        if isinstance(preprocessed_sentence, str) or not isinstance (preprocessed_sentence, (tuple, list)):
+             raise IncorrectArgumentError("Incorrect input value")
+        for item in preprocessed_sentence:
+            if not isinstance(item, str):
+                raise IncorrectArgumentError("Incorrect input value")
+        self._preprocessed = tuple(preprocessed_sentence)
 
 
 class SentencePreprocessor:
